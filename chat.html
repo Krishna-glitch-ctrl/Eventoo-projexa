@@ -5,21 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Group Chat — Eventoo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="chat-body">
+
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
 
     <div class="chat-container">
 
         <!-- Chat Header -->
         <div class="chat-header">
-            <div class="chat-header-avatar">💬</div>
+            <div class="chat-header-avatar"><i class='bx bxs-chat'></i></div>
             <div class="chat-header-info">
                 <h2 id="chatEventName">Event Group Chat</h2>
                 <p><span class="online-dot"></span>Live · Participants online</p>
             </div>
-            <button class="chat-back-btn" onclick="history.back()">← Back</button>
+            <button class="chat-back-btn" onclick="history.back()"><i class='bx bx-arrow-back'></i> Back</button>
         </div>
 
         <!-- Messages -->
@@ -33,7 +39,7 @@
                 placeholder="Type a message…"
                 onkeypress="if(event.key==='Enter') sendMessage()"
             >
-            <button class="chat-send-btn" onclick="sendMessage()" title="Send">➤</button>
+            <button class="chat-send-btn" onclick="sendMessage()" title="Send"><i class='bx bx-send'></i></button>
         </div>
 
     </div>

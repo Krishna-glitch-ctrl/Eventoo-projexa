@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventoo — Organizer Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="login-brand">
+        <h1>Eventoo</h1>
+        <p>Organizer Portal — Create &amp; manage your campus events</p>
+    </div>
+
+    <div class="login-card">
+        <div class="org-tabs">
+            <button class="org-tab active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+            <button class="org-tab" id="tabRegister" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm">
+            <div class="input-group">
+                <span class="input-icon"><i class='bx bx-envelope'></i></span>
+                <input type="email" id="loginEmail" placeholder="Organizer email" onkeydown="if(event.key==='Enter') organizerLogin()">
+            </div>
+            <div class="input-group">
+                <span class="input-icon"><i class='bx bx-lock-alt'></i></span>
+                <input type="password" id="loginPassword" placeholder="Password" onkeydown="if(event.key==='Enter') organizerLogin()">
+            </div>
+            <button class="btn-login" onclick="organizerLogin()">Sign In to Portal</button>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerForm" style="display:none">
+            <div class="input-group">
+                <span class="input-icon"><i class='bx bx-user'></i></span>
+                <input type="text" id="regName" placeholder="Full name">
+            </div>
+            <div class="input-group">
+                <span class="input-icon"><i class='bx bx-envelope'></i></span>
+                <input type="email" id="regEmail" placeholder="Email address">
+            </div>
+            <div class="input-group">
+                <span class="input-icon"><i class='bx bx-lock-alt'></i></span>
+                <input type="password" id="regPassword" placeholder="Create password (min 6 chars)">
+            </div>
+            <button class="btn-login" onclick="organizerRegister()">Create Organizer Account</button>
+        </div>
+
+        <p class="org-login-back">
+            <a href="dashboard.html"><i class='bx bx-arrow-back'></i> Back to event feed</a>
+        </p>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -5,23 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Entry Pass — Eventoo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="qr-body">
 
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
     <div class="qr-container">
-        <div class="qr-success-icon">✅</div>
+        <span class="qr-success-icon"><i class='bx bxs-check-circle'></i></span>
         <h2>Payment Successful!</h2>
         <p class="qr-event-name" id="qrEventName">Your Entry Pass</p>
 
         <img id="qr-image" src="" alt="QR Code" width="200" height="200">
 
-        <p class="qr-hint">📲 Show this QR code at the event entry gate.<br>Screenshot or save it for offline access.</p>
+        <p class="qr-hint"><i class='bx bx-mobile-alt'></i> Show this QR code at the event entry gate.<br>Screenshot or save it for offline access.</p>
 
         <div class="group-chat-section">
             <p>Connect with other participants</p>
-            <button onclick="joinChat()" class="chat-btn">💬 Join Event Group Chat</button>
+            <button onclick="joinChat()" class="chat-btn"><i class='bx bx-chat'></i> Join Event Group Chat</button>
         </div>
     </div>
 

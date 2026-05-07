@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tickets — Eventoo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Sticky Nav -->
+    <header class="top-bar">
+        <h1 class="logo">Eventoo</h1>
+        <div class="nav-actions">
+            <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'"><i class='bx bx-arrow-back'></i> Dashboard</button>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="dashboard-hero" style="padding-bottom: 20px;">
+        <p class="hero-greeting" style="font-size:1.7rem;">My Tickets</p>
+        <p class="hero-sub">All your registered events in one place</p>
+    </div>
+
+    <!-- Ticket Grid -->
+    <div class="th-section">
+        <div class="th-grid" id="ticketHistoryGrid"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>

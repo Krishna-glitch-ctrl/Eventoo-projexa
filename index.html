@@ -5,10 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eventoo — Discover Campus Events</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="login-body">
+
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
 
     <div class="login-brand">
         <h1>Eventoo</h1>
@@ -16,17 +23,17 @@
     </div>
 
     <div class="login-card">
-        <h2>Welcome Back 👋</h2>
+        <h2>Welcome Back</h2>
         <form onsubmit="event.preventDefault(); login();">
             <div class="input-group">
-                <span class="input-icon">👤</span>
+                <span class="input-icon"><i class='bx bx-user'></i></span>
                 <input type="text" id="name" placeholder="Your full name" required autocomplete="name">
             </div>
             <div class="input-group">
-                <span class="input-icon">✉️</span>
+                <span class="input-icon"><i class='bx bx-envelope'></i></span>
                 <input type="email" id="email" placeholder="your@email.com" required autocomplete="email">
             </div>
-            <button type="submit" class="btn-login">Get Started →</button>
+            <button type="submit" class="btn-login">Get Started <i class='bx bx-right-arrow-alt'></i></button>
         </form>
     </div>
 

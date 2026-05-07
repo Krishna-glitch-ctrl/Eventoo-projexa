@@ -5,17 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calendar — Eventoo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="calendar-body">
+
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
 
     <div class="calendar-wrapper">
 
         <!-- Calendar Header -->
         <div class="calendar-top">
             <div class="calendar-title">
-                <h1>📅 Event Calendar</h1>
+                <h1><i class='bx bx-calendar'></i> Event Calendar</h1>
                 <p>Browse events by date — highlighted days have events</p>
             </div>
             <div class="calendar-controls">
@@ -33,7 +39,7 @@
                     <option value="10">November</option>
                     <option value="11">December</option>
                 </select>
-                <button class="btn-back" onclick="goBack()">← Dashboard</button>
+                <button class="btn-back" onclick="goBack()"><i class='bx bx-arrow-back'></i> Dashboard</button>
             </div>
         </div>
 
@@ -55,11 +61,11 @@
             <!-- Legend -->
             <div class="calendar-legend">
                 <div class="legend-item">
-                    <div class="legend-dot" style="background:#eef2ff; border:2px solid #6366f1;"></div>
+                    <div class="legend-dot" style="background: rgba(245,158,11,0.18); border: 1px solid rgba(245,158,11,0.45);"></div>
                     <span>Has event — click to view</span>
                 </div>
                 <div class="legend-item">
-                    <div class="legend-dot" style="background: linear-gradient(135deg,#6366f1,#8b5cf6);"></div>
+                    <div class="legend-dot" style="background: linear-gradient(135deg,#f59e0b,#ea580c);"></div>
                     <span>Today</span>
                 </div>
             </div>

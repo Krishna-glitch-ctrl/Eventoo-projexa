@@ -5,38 +5,81 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eventoo — Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="dashboard-body">
+
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
 
     <!-- Sticky Nav -->
     <header class="top-bar">
         <h1 class="logo">Eventoo</h1>
         <div class="nav-actions">
-            <button class="btn btn-secondary" onclick="openCalendar()">📅 Calendar</button>
-            <div class="user-avatar" id="userAvatar" title="Logged in">U</div>
+            <button class="btn btn-secondary" onclick="openCalendar()"><i class='bx bx-calendar'></i> Calendar</button>
+            <button class="btn btn-secondary" onclick="window.location.href='organizer-dashboard.html'"><i class='bx bx-grid-alt'></i> Organizer</button>
+            <div class="user-avatar" id="userAvatar" title="View profile" onclick="openProfilePanel()">U</div>
         </div>
     </header>
 
     <!-- Hero Banner -->
     <div class="dashboard-hero">
-        <p class="hero-greeting" id="heroGreeting">Good day! 👋</p>
+        <p class="hero-greeting" id="heroGreeting">Good evening!</p>
         <p class="hero-sub">Discover amazing events happening at campuses near you</p>
+        <div class="hero-stats">
+            <div class="stat-chip"><span class="stat-num">29+</span> Events</div>
+            <div class="stat-chip"><span class="stat-num">20+</span> Universities</div>
+            <div class="stat-chip"><span class="stat-num">4</span> Categories</div>
+            <div class="stat-chip"><span class="stat-num">10</span> Months</div>
+        </div>
     </div>
 
     <!-- Filter Bar -->
     <div class="filter-section">
         <div class="search-box">
-            <span class="search-icon">🔍</span>
+            <span class="search-icon"><i class='bx bx-search'></i></span>
             <input type="text" id="universitySearch" placeholder="Search by university or event…">
         </div>
         <div class="genre-chips">
             <button class="chip active" data-genre="">All Events</button>
-            <button class="chip" data-genre="tech">💻 Tech</button>
-            <button class="chip" data-genre="cultural">🎭 Cultural</button>
-            <button class="chip" data-genre="sports">🏆 Sports</button>
-            <button class="chip" data-genre="business">🚀 Business</button>
+            <button class="chip" data-genre="tech"><i class='bx bx-chip'></i> Tech</button>
+            <button class="chip" data-genre="cultural"><i class='bx bx-palette'></i> Cultural</button>
+            <button class="chip" data-genre="sports"><i class='bx bx-trophy'></i> Sports</button>
+            <button class="chip" data-genre="business"><i class='bx bxs-rocket'></i> Business</button>
+        </div>
+        <div class="filter-row">
+            <select id="dateFilter" class="filter-select">
+                <option value="">All Dates</option>
+                <option value="week">This Week</option>
+                <option value="month">This Month</option>
+                <option value="upcoming">Upcoming</option>
+            </select>
+            <select id="priceFilter" class="filter-select">
+                <option value="">Any Price</option>
+                <option value="free">Free</option>
+                <option value="under200">Under ₹200</option>
+                <option value="under500">Under ₹500</option>
+                <option value="premium">Premium (₹500+)</option>
+            </select>
+            <select id="universityFilter" class="filter-select">
+                <option value="">All Universities</option>
+            </select>
+            <select id="sortSelect" class="filter-select">
+                <option value="">Default</option>
+                <option value="popular">Most Popular</option>
+                <option value="priceLow">Price: Low to High</option>
+                <option value="priceHigh">Price: High to Low</option>
+                <option value="dateSoon">Date: Soonest First</option>
+            </select>
+            <span class="active-filters-badge" id="activeFiltersBadge" style="display:none"></span>
+            <button class="filter-clear-btn" id="clearFiltersBtn" onclick="clearAllFilters()" style="display:none">
+                <i class='bx bx-x'></i> Clear all
+            </button>
         </div>
     </div>
 
@@ -47,6 +90,48 @@
     </div>
 
     <div class="toast" id="toast"></div>
+
+    <!-- Profile Overlay -->
+    <div class="profile-overlay" id="profileOverlay" onclick="closeProfilePanel()"></div>
+
+    <!-- Profile Panel Drawer -->
+    <div class="profile-panel" id="profilePanel">
+        <button class="profile-close" onclick="closeProfilePanel()" aria-label="Close"><i class='bx bx-x'></i></button>
+
+        <!-- Header: avatar + name/email + edit -->
+        <div class="profile-header">
+            <div class="profile-avatar-lg" id="profileAvatarLg">U</div>
+
+            <div id="profileViewMode">
+                <p class="profile-name" id="profileName">User</p>
+                <p class="profile-email" id="profileEmail">—</p>
+                <button class="profile-edit-btn" onclick="enableProfileEdit()"><i class='bx bx-pencil'></i> Edit</button>
+            </div>
+
+            <div id="profileEditMode" style="display:none; width:100%">
+                <input type="text"  class="profile-input" id="profileNameInput"  placeholder="Your name">
+                <input type="email" class="profile-input" id="profileEmailInput" placeholder="Your email" style="margin-top:8px">
+                <button class="profile-save-btn" onclick="saveProfileEdit()">Save changes</button>
+            </div>
+        </div>
+
+        <!-- Liked Events -->
+        <div class="profile-section">
+            <p class="profile-section-title"><i class='bx bxs-heart'></i> Liked Events</p>
+            <div id="profileLikedEvents"></div>
+        </div>
+
+        <!-- My Tickets -->
+        <div class="profile-section">
+            <p class="profile-section-title"><i class='bx bx-ticket'></i> My Tickets</p>
+            <div id="profileTickets"></div>
+            <a href="ticket-history.html" class="profile-ticket-history-link"><i class='bx bx-history'></i> View full ticket history</a>
+        </div>
+
+        <!-- Logout -->
+        <button class="profile-logout-btn" onclick="logoutUser()"><i class='bx bx-log-out'></i> Sign Out</button>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>

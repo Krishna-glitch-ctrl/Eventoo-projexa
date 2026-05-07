@@ -5,13 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout — Eventoo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="payment-body">
 
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
     <div class="payment-header">
-        <button class="btn-back" onclick="history.back()">← Back</button>
+        <button class="btn-back" onclick="history.back()"><i class='bx bx-arrow-back'></i> Back</button>
         <h2>Checkout</h2>
     </div>
 
@@ -22,7 +28,7 @@
             <h3>Order Summary</h3>
             <div class="summary-row">
                 <span>Event</span>
-                <span id="eventName" style="font-weight:600; color: var(--text-primary);">—</span>
+                <span id="eventName" style="font-weight:600; color: var(--t1);">—</span>
             </div>
             <div class="summary-row">
                 <span>Tickets</span>
@@ -43,12 +49,12 @@
         <div class="payment-methods">
             <label class="method-card selected" id="cardMethod">
                 <input type="radio" name="paymentMethod" value="card" checked>
-                <span class="method-icon">💳</span>
+                <span class="method-icon"><i class='bx bxs-credit-card'></i></span>
                 <span class="method-name">Debit / Credit Card</span>
             </label>
             <label class="method-card" id="upiMethod">
                 <input type="radio" name="paymentMethod" value="upi">
-                <span class="method-icon">📱</span>
+                <span class="method-icon"><i class='bx bx-mobile-alt'></i></span>
                 <span class="method-name">UPI</span>
             </label>
         </div>
@@ -65,11 +71,11 @@
 
         <!-- UPI Form -->
         <div id="upiDetails" class="payment-form" style="display:none;">
-            <input type="text" placeholder="Enter UPI ID  (e.g. name@okaxis)">
+            <input type="text" placeholder="Enter UPI ID (e.g. name@okaxis)">
         </div>
 
         <button id="payNowBtn" class="pay-btn" type="button" onclick="completePayment()">
-            🔒 Pay Now
+            <i class='bx bx-lock-alt'></i> Pay Now
         </button>
 
     </div>

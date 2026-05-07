@@ -5,14 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Event Details — Eventoo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="details-body">
 
-    <!-- Gradient Hero -->
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <!-- Hero -->
     <div class="details-hero">
-        <button class="btn-back-glass" onclick="history.back()" style="margin-bottom:18px;">← Back</button>
+        <button class="btn-back-glass" onclick="history.back()"><i class='bx bx-arrow-back'></i> Back</button>
         <span class="details-hero-icon" id="event-icon">🎉</span>
         <h1 id="event-title">Loading…</h1>
         <p id="event-description"></p>
@@ -23,26 +29,26 @@
         <div class="details-card">
             <div class="details-grid">
                 <div class="detail-item">
-                    <h4>📍 Venue</h4>
+                    <h4><i class='bx bx-map-pin'></i> Venue</h4>
                     <p id="event-venue">—</p>
                 </div>
                 <div class="detail-item">
-                    <h4>📅 Date</h4>
+                    <h4><i class='bx bx-calendar'></i> Date</h4>
                     <p id="event-date">—</p>
                 </div>
                 <div class="detail-item">
-                    <h4>💰 Entry Fee</h4>
+                    <h4><i class='bx bx-money'></i> Entry Fee</h4>
                     <p id="event-price">—</p>
                 </div>
                 <div class="detail-item">
-                    <h4>👥 Registered</h4>
+                    <h4><i class='bx bx-group'></i> Registered</h4>
                     <p id="event-participants">—</p>
                 </div>
             </div>
 
             <div class="details-actions">
-                <button class="btn btn-primary" onclick="goToPayment()">🎟️ Get Tickets</button>
-                <button class="btn btn-secondary" onclick="joinChat()">💬 Join Group Chat</button>
+                <button class="btn btn-primary" onclick="goToPayment()"><i class='bx bx-ticket'></i> Get Tickets</button>
+                <button class="btn btn-secondary" onclick="joinChat()"><i class='bx bx-chat'></i> Join Group Chat</button>
             </div>
         </div>
     </div>

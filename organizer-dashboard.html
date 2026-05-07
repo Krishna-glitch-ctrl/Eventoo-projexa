@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventoo — Organizer Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Sticky Nav -->
+    <header class="top-bar">
+        <h1 class="logo">Eventoo</h1>
+        <div class="nav-actions">
+            <span class="org-badge"><i class='bx bx-ticket'></i> Organizer</span>
+            <button class="btn btn-secondary" onclick="window.location.href='organizer-add-event.html'"><i class='bx bx-plus'></i> Add Event</button>
+            <button class="btn btn-danger" onclick="organizerLogout()"><i class='bx bx-log-out'></i> Logout</button>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <div class="dashboard-hero">
+        <p class="hero-greeting" id="orgGreeting">Welcome back!</p>
+        <p class="hero-sub">Your events are live on the public feed</p>
+    </div>
+
+    <!-- Events Feed -->
+    <div class="feed-section">
+        <p class="section-title">Your Events</p>
+        <div class="events-grid" id="org-event-feed"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>
